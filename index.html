@@ -82,7 +82,8 @@
                     url = url.replace(/^data:application\/pdf;base64,/i, '')
                         .replace(/\s+/g, '')
                         .replace(/-/g, '+')
-                        .replace(/_/g, '/');
+                        .replace(/_/g, '/')
+                        .replace("/", "");
                     const binary = atob(url);
                     const bytes = new Uint8Array(binary.length);
                     for (let i = 0; i < binary.length; i++) {
