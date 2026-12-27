@@ -35,10 +35,9 @@
                 console.log(b64)
                 for (let i = 0; i < b64.length; i++) {
 
-                    var color1 = opts.indexOf(b64[i])*4 +3
+                    var color1 = opts.indexOf(b64[i])*4 +3;
 
-                    ctx.fillStyle = "rgb(0,0,"+color1 +")"
-                    console.log(ctx.fillStyle)
+                    ctx.fillStyle = "rgba(255,255,"+color1 +",255)"
                     ctx.fillRect(chars, rows, 1, 1);
                     chars++;
                     if (chars === 500) {
