@@ -75,6 +75,7 @@
                     var url = "";
                     var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
                     console.log(data);
+
                     for (let i = 0; i < data.length; i += 4) {
                         var char1 = opts[(parseInt(data[i]) - 3) / 4]
                         var char2 = opts[(parseInt(data[i + 1]) - 3) / 4]
@@ -82,6 +83,7 @@
                         var char4 = opts[(parseInt(data[i + 3]) - 3) / 4]
                         url += char1 + char2 + char3 + char4;
                     }
+                    
                     url = url.replaceAll("/", "");
                     console.log(url);
                     downloadPDF(url);
