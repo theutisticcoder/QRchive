@@ -16,9 +16,9 @@
     <br>
     <input type="file" name="" id="img" accept=".png">
     <br>
-    <canvas height="5000" id="c1" width="3000"></canvas>
+    <canvas height="500" id="c1" width="500"></canvas>
 
-    <canvas height="5000" id="c2" width="3000"></canvas>
+    <canvas id="c2"></canvas>
 
     <script type="text/javascript">
         var opts = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
@@ -32,7 +32,9 @@
                 var ctx = canvas.getContext('2d');
                 var chars = 0;
                 var rows = 0;
+                console.log(b64)
                 for (let i = 0; i < b64.length; i += 4) {
+
                     var color1 = opts.indexOf(b64[i]) * 4 + 3;
                     var color2 = opts.indexOf(b64[i + 1]) * 4 + 3;
                     var color3 = opts.indexOf(b64[i + 2]) * 4 + 3;
@@ -40,9 +42,9 @@
                     ctx.fillStyle = "rgba(" + color1 + "," + color2 + "," + color3 + "," + color4 + ")"
                     ctx.fillRect(chars, rows, 1, 1);
                     chars++;
-                    if (chars === 3000) {
+                    if (chars === 500) {
                         rows++;
-                        if (rows > 5000) {
+                        if (rows > 500) {
                             canvas.height = canvas.height + 1;
                         }
                         chars = 0;
@@ -74,7 +76,7 @@
                     console.log(data);
                     for (let i = 0; i < data.length; i += 4) {
 
-                        if ((parseInt(data[i]) - 3) / 4 === 0) {
+                        if ((parseInt(data[i]) - 3) / 4 === 0 &&(parseInt(data[i+1]) - 3) / 4 === 0 &&(parseInt(data[i+2]) - 3) / 4 === 0 &&(parseInt(data[i+3]) - 3) / 4 === 0) {
                             break;
                         }
 
