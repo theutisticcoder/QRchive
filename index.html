@@ -67,28 +67,34 @@
                 var im = new Image();
                 var b64 = fr.result
                 im.src = b64;
-                ctx.drawImage(im, 0, 0);
-                var url = "data:application/pdf;base64,";
-                var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-                console.log(data);
-                for (let i = 0; i < data.length; i += 4) {
-                    var char1 = opts[(parseInt(data[i]) - 3) / 4]
-                    var char2 = opts[(parseInt(data[i + 1]) - 3) / 4]
-                    var char3 = opts[(parseInt(data[i + 2]) - 3) / 4]
-                    var char4 = opts[(parseInt(data[i + 3]) - 3) / 4]
-                    url += char1 + char2 + char3 + char4;
-                }
-                const response = await fetch(url);
-                const blob = await response.blob();
+                im.onload = async () => {
+                    ctx.drawImage(im, 0, 0);
+                    var url = "data:application/pdf;base64,";
+                    var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                    console.log(data);
+                    for (let i = 0; i < data.length; i += 4) {
+                        var char1 = opts[(parseInt(data[i]) - 3) / 4]
+                        var char2 = opts[(parseInt(data[i + 1]) - 3) / 4]
+                        var char3 = opts[(parseInt(data[i + 2]) - 3) / 4]
+                        var char4 = opts[(parseInt(data[i + 3]) - 3) / 4]
+                        url += char1 + char2 + char3 + char4;
+                    }
+                    url = url.replace(/^data:application\/pdf;base64,/i, '')
+                        .replace(/\s+/g, '')
+                        .replace(/-/g, '+')
+                        .replace(/_/g, '/');
+                    const response = await fetch(url);
+                    const blob = await response.blob();
 
-                const blobUrl = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = blobUrl;
-                link.download = "test.pdf";
-                document.body.appendChild(link);
-                console.log(url);
-                link.click()
+                    const blobUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = "test.pdf";
+                    document.body.appendChild(link);
+                    console.log(url);
+                    link.click()
                 }
+            }
             fr.readAsDataURL(e.target.files[0])
         }
 
