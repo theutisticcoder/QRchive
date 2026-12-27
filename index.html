@@ -33,13 +33,10 @@
                 var chars = 0;
                 var rows = 0;
                 console.log(b64)
-                for (let i = 0; i < b64.length; i += 4) {
+                for (let i = 0; i < b64.length; i++) {
 
-                    var color1 = opts.indexOf(b64[i]) * 4 + 3;
-                    var color2 = opts.indexOf(b64[i + 1]) * 4 + 3;
-                    var color3 = opts.indexOf(b64[i + 2]) * 4 + 3;
-                    var color4 = opts.indexOf(b64[i + 3]) * 4 + 3;
-                    ctx.fillStyle = "rgba(" + color1 + "," + color2 + "," + color3 + "," + color4 + ")"
+                    var color1 = opts.indexOf(b64[i])*4 +3
+                    ctx.fillStyle = "rgba(0,0,0, "+color1 +")"
                     ctx.fillRect(chars, rows, 1, 1);
                     chars++;
                     if (chars === 500) {
@@ -76,12 +73,9 @@
                     var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
                     console.log(data);
 
-                    for (let i = 0; i < data.length; i += 4) {
-                        var char1 = opts[(parseInt(data[i]) - 3) / 4]
-                        var char2 = opts[(parseInt(data[i + 1]) - 3) / 4]
-                        var char3 = opts[(parseInt(data[i + 2]) - 3) / 4]
-                        var char4 = opts[(parseInt(data[i + 3]) - 3) / 4]
-                        url += char1 + char2 + char3 + char4;
+                    for (let i = 0; i < data.length; i+=4) {
+                        var char1 = opts[(parseInt(data[i+3]) - 3) / 4]
+                        url += char1;
                     }
                     
                     console.log(url);
