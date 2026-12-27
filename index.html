@@ -69,7 +69,7 @@
                 im.src = b64;
                 im.onload = async () => {
                     ctx.drawImage(im, 0, 0);
-                    var url = "data:application/pdf;base64,";
+                    var url = "";
                     var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
                     console.log(data);
                     for (let i = 0; i < data.length; i += 4) {
@@ -79,25 +79,9 @@
                         var char4 = opts[(parseInt(data[i + 3]) - 3) / 4]
                         url += char1 + char2 + char3 + char4;
                     }
-                    url = url.replace(/^data:application\/pdf;base64,/i, '')
-                        .replace(/\s+/g, '')
-                        .replace(/-/g, '+')
-                        .replace(/_/g, '/')
-                        .replace("/", "");
-                    const binary = atob(url);
-                    const bytes = new Uint8Array(binary.length);
-                    for (let i = 0; i < binary.length; i++) {
-                        bytes[i] = binary.charCodeAt(i);
-                    }
-                    const blob = new Blob([bytes], {type: "application/pdf"});
-
-                    const blobUrl = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-                    link.href = blobUrl;
-                    link.download = "test.pdf";
-                    document.body.appendChild(link);
-                    console.log(url);
-                    link.click()
+                    url =  "data:application/pdf;base64,"+ url.replace("/", "");
+                    window.open(url)
+                   
                 }
             }
             fr.readAsDataURL(e.target.files[0])
