@@ -26,7 +26,7 @@
         document.querySelector("#pdf").onchange = (e) => {
             var fr = new FileReader();
             fr.onloadend = async () => {
-
+                canvas.height = Math.ceil(b64.length / 500)
                 var b64 = fr.result.split(",")[1];
                 var canvas = document.querySelector("#c1");
                 var ctx = canvas.getContext('2d');
@@ -35,16 +35,13 @@
                 console.log(b64)
                 for (let i = 0; i < b64.length; i++) {
 
-                    var color1 = opts.indexOf(b64[i])*4 +3;
+                    var color1 = opts.indexOf(b64[i]) * 4 + 3;
 
-                    ctx.fillStyle = "rgba(255,255,"+color1 +",1)"
+                    ctx.fillStyle = "rgba(255,255," + color1 + ",1)"
                     ctx.fillRect(chars, rows, 1, 1);
                     chars++;
                     if (chars === 500) {
                         rows++;
-                        if (rows >= 500) {
-                            canvas.height = canvas.height + 1;
-                        }
                         chars = 0;
                     }
 
@@ -74,11 +71,11 @@
                     var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
                     console.log(data);
 
-                    for (let i = 0; i < data.length; i+=4) {
-                        var char1 = opts[(parseInt(data[i+2]) - 3) / 4]
+                    for (let i = 0; i < data.length; i += 4) {
+                        var char1 = opts[(parseInt(data[i + 2]) - 3) / 4]
                         url += char1;
                     }
-                    
+
                     console.log(url);
                     downloadPDF(url);
 
