@@ -1,1 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sQRuared</title>
+</head>
+
+<body>
+    <h1>encode</h1>
+    <br>
+    <input type="file" name="" id="pdf" accept="pdf">
+    <br>
+    <canvas height="5000" width="3000"></canvas>
+    <script type="text/javascript">
+        document.querySelector("#pdf").onchanged = (e) => {
+            var fr = new FileReader();
+            fr.onloadend = async (url) => {
+                const response = await fetch(url);
+                b64 = await response.text();
+                var canvas = document.querySelector("canvas");
+                var ctx = canvas.getContext('2d');
+                var chars = 0;
+                var rows = 1;
+                var opts = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+                for (let i = 0; i < b64.length; i += 4) {
+                    chars++;
+                    var color1 = opts.findIndex(b64[i]) * 4 + 3;
+                    var color2 = opts.findIndex(b64[i + 1]) * 4 + 3;
+                    var color3 = opts.findIndex(b64[i + 2]) * 4 + 3;
+                    var color4 = opts.findIndex(b64[i + 3]) * 4 + 3;
+                    ctx.fillStyle = "rgba(" + color1 + "," + color2 + "," + color3 + "," + color4 + ")"
+                    ctx.fillRect(chars, rows, 1, 1);
+                    if (chars === 3000) {
+                        rows++;
+                        if (rows > 5000) {
+                            ctx.height = ctx.height + 1;
+                        }
+                        chars = 0;
+                    }
+
+
+                }
+            }
+            fr.readAsDataURL()
+        }
+        
+    </script>
+</body>
+
+</html>
