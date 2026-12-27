@@ -10,11 +10,11 @@
 <body>
     <h1>encode</h1>
     <br>
-    <input type="file" name="" id="pdf" accept="pdf">
+    <input type="file" name="" id="pdf" accept=".pdf">
     <br>
     <canvas height="5000" width="3000"></canvas>
     <script type="text/javascript">
-        document.querySelector("#pdf").onchanged = (e) => {
+        document.querySelector("#pdf").onchange = (e) => {
             var fr = new FileReader();
             fr.onloadend = async (url) => {
                 const response = await fetch(url);
