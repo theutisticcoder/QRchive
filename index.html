@@ -37,7 +37,7 @@
 
                     var color1 = opts.indexOf(b64[i])*4 +3
 
-                    ctx.fillStyle = "rgba(255,255,255, "+color1 +")"
+                    ctx.fillStyle = "rgb(0,0,"+color1 +")"
                     console.log(ctx.fillStyle)
                     ctx.fillRect(chars, rows, 1, 1);
                     chars++;
@@ -76,7 +76,7 @@
                     console.log(data);
 
                     for (let i = 0; i < data.length; i+=4) {
-                        var char1 = opts[(parseInt(data[i+3]) - 3) / 4]
+                        var char1 = opts[(parseInt(data[i+2]) - 3) / 4]
                         url += char1;
                     }
                     
