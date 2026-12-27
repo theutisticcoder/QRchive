@@ -87,7 +87,7 @@
                 link.download = "test.pdf";
                 document.body.appendChild(link);
                 console.log(url);
-                window.open(url)
+                link.click()
                 }
             fr.readAsDataURL(e.target.files[0])
         }
