@@ -86,7 +86,7 @@
         function downloadPDF(pdf) {
             const linkSource = `data:application/pdf;base64,${pdf}`;
             const downloadLink = document.createElement("a");
-            const fileName = "abc.pdf";
+            const fileName = "doc.pdf";
             downloadLink.href = linkSource;
             downloadLink.download = fileName;
             downloadLink.click();
