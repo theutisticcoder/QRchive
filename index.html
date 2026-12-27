@@ -70,9 +70,9 @@
                 var b64 = fr.result
                 im.src = b64;
                 im.onload = async () => {
+                    canvas.height = im.height;
                     ctx.drawImage(im, 0, 0);
                     var url = "";
-                    canvas.height = im.height;
                     var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
                     console.log(data);
                     for (let i = 0; i < data.length; i += 4) {
