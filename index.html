@@ -79,7 +79,7 @@
                         var char4 = opts[(parseInt(data[i + 3]) - 3) / 4]
                         url += char1 + char2 + char3 + char4;
                     }
-                    url =  "data:application/pdf;base64,"+ url.replace("/", "");
+                    url =  "data:application/pdf;base64,"+ url.replaceAll("/", "");
                     console.log(url)
                    
                 }
