@@ -36,7 +36,9 @@
                 for (let i = 0; i < b64.length; i++) {
 
                     var color1 = opts.indexOf(b64[i])*4 +3
+
                     ctx.fillStyle = "rgba(255,255,255, "+color1 +")"
+                    console.log(ctx.fillStyle)
                     ctx.fillRect(chars, rows, 1, 1);
                     chars++;
                     if (chars === 500) {
