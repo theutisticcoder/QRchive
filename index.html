@@ -12,26 +12,33 @@
     <br>
     <input type="file" name="" id="pdf" accept=".pdf">
     <br>
-    <canvas height="5000" width="3000"></canvas>
+    <h1>decode</h1>
+    <br>
+    <input type="file" name="" id="img" accept=".avif">
+    <br>
+    <canvas height="5000" id="c1" width="3000"></canvas>
+
+    <canvas height="5000" id="c2" width="3000"></canvas>
+
     <script type="text/javascript">
         document.querySelector("#pdf").onchange = (e) => {
             var fr = new FileReader();
-            fr.onloadend = async (url) => {
-                const response = await fetch(url);
-                b64 = await response.text();
-                var canvas = document.querySelector("canvas");
+            fr.onloadend = async () => {
+
+                b64 = fr.result.split(",")[1];
+                var canvas = document.querySelector("#c1");
                 var ctx = canvas.getContext('2d');
                 var chars = 0;
-                var rows = 1;
+                var rows = 0;
                 var opts = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
                 for (let i = 0; i < b64.length; i += 4) {
-                    chars++;
-                    var color1 = opts.findIndex(b64[i]) * 4 + 3;
-                    var color2 = opts.findIndex(b64[i + 1]) * 4 + 3;
-                    var color3 = opts.findIndex(b64[i + 2]) * 4 + 3;
-                    var color4 = opts.findIndex(b64[i + 3]) * 4 + 3;
+                    var color1 = opts.indexOf(b64[i]) * 4 + 3;
+                    var color2 = opts.indexOf(b64[i + 1]) * 4 + 3;
+                    var color3 = opts.indexOf(b64[i + 2]) * 4 + 3;
+                    var color4 = opts.indexOf(b64[i + 3]) * 4 + 3;
                     ctx.fillStyle = "rgba(" + color1 + "," + color2 + "," + color3 + "," + color4 + ")"
                     ctx.fillRect(chars, rows, 1, 1);
+                    chars++;
                     if (chars === 3000) {
                         rows++;
                         if (rows > 5000) {
@@ -39,9 +46,44 @@
                         }
                         chars = 0;
                     }
-
-
+                   
                 }
+                 const url = canvas.toDataURL(".avif");
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = "file.avif";
+                    link.click();
+            }
+            fr.readAsDataURL(e.target.files[0])
+        }
+
+        document.querySelector("#img").onchange = (e) => {
+            var canvas = document.querySelector("#c2");
+            var ctx = c.getContext("2d");
+            var img = e.target.files[0];
+            var fr = new FileReader();
+            fr.onloadend = async () => {
+                var im = new Image();
+                im.src - fr.result;
+                ctx.drawImage(im, 0, 0);
+                var url = "data:application/pdf;base64,";
+                var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                for (let i = 0; i < b64.length; i += 4) {
+                    var char1 = opts[(parseInt(data[i]) - 3) / 4]
+                    var char2 = opts[(parseInt(data[i + 1]) - 3) / 4]
+                    var char3 = opts[(parseInt(data[i + 2]) - 3) / 4]
+                    var char4 = opts[(parseInt(data[i + 3]) - 3) / 4]
+                    url += char1 + char2 + char3 + char4;
+                }
+                const response = await fetch(url);
+                const blob = await response.blob();
+
+                const blobUrl = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = "test.pdf";
+                document.body.appendChild(link);
+                link.click();
             }
             fr.readAsDataURL(e.target.files[0])
         }
