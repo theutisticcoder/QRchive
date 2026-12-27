@@ -14,7 +14,7 @@
     <br>
     <h1>decode</h1>
     <br>
-    <input type="file" name="" id="img" accept=".png">
+    <input type="file" name="" id="img" accept=".jpeg">
     <br>
     <canvas height="500" id="c1" width="500"></canvas>
 
@@ -46,10 +46,10 @@
                     }
 
                 }
-                const url = canvas.toDataURL();
+                const url = canvas.toDataURL("img/jpeg");
                 const link = document.createElement('a');
                 link.href = url;
-                link.download = "file.png";
+                link.download = "file.jpeg";
                 link.click();
             }
             fr.readAsDataURL(e.target.files[0])
