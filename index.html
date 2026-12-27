@@ -44,7 +44,7 @@
                     chars++;
                     if (chars === 500) {
                         rows++;
-                        if (rows > 500) {
+                        if (rows >= 500) {
                             canvas.height = canvas.height + 1;
                         }
                         chars = 0;
