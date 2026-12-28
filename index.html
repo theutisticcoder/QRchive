@@ -71,7 +71,7 @@
                     console.log(data);
 
                     for (let i = 0; i < data.length; i += 4) {
-                        if ((parseInt(data[i + 2]) - 3) / 4){
+                        if (parseInt(data[i + 2]) > 2){
                             var char1 = opts[(parseInt(data[i + 2]) - 3) / 4]
                             url += char1;
                         }
