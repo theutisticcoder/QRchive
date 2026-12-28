@@ -22,7 +22,6 @@
 
     <script type="text/javascript">
         var opts = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-
         document.querySelector("#pdf").onchange = (e) => {
             var fr = new FileReader();
             fr.onloadend = async () => {
@@ -77,7 +76,7 @@
                     }
 
                     console.log(url);
-                    const response = await fetch("data:application/pdf;base64,"+url);
+                    const response = await fetch("data:application/pdf;base64," + url);
                     const blob = await response.blob();
                     const blobUrl = URL.createObjectURL(blob);
                     downloadPDF(blobUrl);
