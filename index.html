@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QRchive</title>
 </head>
-
 <body>
     <h1>encode</h1>
     <br>
@@ -20,16 +19,12 @@
 
     <canvas width="1800" id="c2"></canvas>
 
-    <script type="module">
-        import {compress} from 'https://cdn.jsdelivr.net/npm/@quicktoolsone/pdf-compress@2.0.0/+esm'
+    <script type="text/javascript">
         var opts = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
-        document.querySelector("#pdf").onchange = async (e) => {
-            var reader = new FileReader();
-
+        document.querySelector("#pdf").onchange = (e) => {
             var fr = new FileReader();
             fr.onloadend = async () => {
-
                 var b64 = fr.result.split(",")[1];
                 var canvas = document.querySelector("#c1");
                 var ctx = canvas.getContext('2d');
@@ -56,16 +51,7 @@
                 link.download = "file.png";
                 link.click();
             }
-            reader.onloadend = async () => {
-                const file = await fetch(fr.result).then(r => r.arrayBuffer());
-                const result = await compress(file, {
-                    preset: 'max'
-                });
-                fr.readAsDataURL(result.pdf)
-
-            }
-
-
+            fr.readAsDataURL(e.target.files[0])
         }
 
         document.querySelector("#img").onchange = (e) => {
@@ -111,5 +97,4 @@
         }
     </script>
 </body>
-
 </html>
