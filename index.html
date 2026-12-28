@@ -35,7 +35,7 @@
                 console.log(b64)
                 for (let i = 0; i < b64.length; i++) {
 
-                    var color1 = opts.indexOf(b64[i]) * 4 + 3;
+                    var color1 = opts.indexOf(b64[i]) * 3;
 
                     ctx.fillStyle = "rgba(" + color1 + ", " + color1 + "," + color1 + ",1)"
                     ctx.fillRect(chars, rows, 1, 1);
@@ -72,8 +72,10 @@
                     console.log(data);
 
                     for (let i = 0; i < data.length; i += 4) {
-                        var char1 = opts[(parseInt(data[i + 2]) - 3) / 4]
+                        if(((parseInt(data[i + 2])) / 3)<193 ){
+                        var char1 = opts[(parseInt(data[i + 2])) / 3]
                         url += char1;
+                        }
                     }
 
                     console.log(url);
