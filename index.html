@@ -16,9 +16,9 @@
     <br>
     <input type="file" name="" id="img" accept=".png">
     <br>
-    <canvas height="500" id="c1" width="500"></canvas>
+    <canvas height="1800" id="c1" width="1800"></canvas>
 
-    <canvas width="500" id="c2"></canvas>
+    <canvas width="1800" id="c2"></canvas>
 
     <script type="text/javascript">
         var opts = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
@@ -30,7 +30,7 @@
                 var canvas = document.querySelector("#c1");
                 var ctx = canvas.getContext('2d');
                 var chars = 0;
-                canvas.height = Math.ceil(b64.length / 500)
+                canvas.height = Math.ceil(b64.length / 1800)
                 var rows = 0;
                 console.log(b64)
                 for (let i = 0; i < b64.length; i++) {
@@ -40,7 +40,7 @@
                     ctx.fillStyle = "rgba(" + color1 + ", " + color1 + "," + color1 + ",1)"
                     ctx.fillRect(chars, rows, 1, 1);
                     chars++;
-                    if (chars === 500) {
+                    if (chars === 1800) {
                         rows++;
                         chars = 0;
                     }
