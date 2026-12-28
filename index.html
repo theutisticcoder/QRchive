@@ -72,14 +72,16 @@
                     console.log(data);
 
                     for (let i = 0; i < data.length; i += 4) {
-                        if(((parseInt(data[i + 2])) / 3)<193 ){
+                        if (((parseInt(data[i + 2])) / 3) > 192) {
+                            continue;
+                        }
                         var char1 = opts[(parseInt(data[i + 2])) / 3]
                         url += char1;
-                        }
+
                     }
 
                     console.log(url);
-                    const response = await fetch("data:application/pdf;base64,"+url);
+                    const response = await fetch("data:application/pdf;base64," + url);
                     const blob = await response.blob();
                     const blobUrl = URL.createObjectURL(blob);
                     downloadPDF(blobUrl);
