@@ -20,12 +20,16 @@
 
     <canvas width="1800" id="c2"></canvas>
 
-    <script type="text/javascript">
+    <script type="module">
+        import {compress} from 'https://cdn.jsdelivr.net/npm/@quicktoolsone/pdf-compress@2.0.0/+esm'
         var opts = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
-        document.querySelector("#pdf").onchange = (e) => {
+        document.querySelector("#pdf").onchange = async (e) => {
+            var reader = new FileReader();
+
             var fr = new FileReader();
             fr.onloadend = async () => {
+
                 var b64 = fr.result.split(",")[1];
                 var canvas = document.querySelector("#c1");
                 var ctx = canvas.getContext('2d');
@@ -52,7 +56,16 @@
                 link.download = "file.png";
                 link.click();
             }
-            fr.readAsDataURL(e.target.files[0])
+            reader.onloadend = async () => {
+                const file = await fetch(fr.result).then(r => r.arrayBuffer());
+                const result = await compress(file, {
+                    preset: 'max'
+                });
+                fr.readAsDataURL(result.pdf)
+
+            }
+
+
         }
 
         document.querySelector("#img").onchange = (e) => {
